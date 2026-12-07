@@ -1,303 +1,65 @@
-/* Colours and type follow the draft reference images. */
-:root {
-  --blue: #5189b4;
-  --purple: #baa0e4;
-  --pink: #d5a1e4;
-  --placeholder: #46698e;
+:root{color-scheme:dark;--ink:#f6f4f6;--gold:#dbad70;--tone:#d6c5e9;--gutter:clamp(1.2rem,5vw,6rem);--space:clamp(4.5rem,10vw,9rem);--serif:Georgia,"Times New Roman",serif;--mono:"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--ink);font:clamp(1.06rem,.94rem + .39vw,1.36rem)/1.57 var(--serif)}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0}
+img,video{display:block;width:100%;height:auto}
+a{color:var(--gold);text-underline-offset:.25em}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.opening{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2.25rem,5.7vw,6.25rem);min-height:min(85svh,65rem);padding:clamp(3.75rem,7vw,7rem) var(--gutter);text-align:center}
+h1{font-size:clamp(2.55rem,8vw,8.5rem);line-height:1.05;font-weight:700;letter-spacing:-.057em}
+.credits{font:clamp(.91rem,1.8vw,1.4rem)/1.45 var(--mono)}
+.credits p{margin-bottom:clamp(1.15rem,3.5vw,2.25rem);font-size:1.22em;font-weight:700}
+.credits ul,.team-members{padding:0;list-style:none}
+.frame{width:calc(100% - 2 * var(--gutter));max-width:100rem;margin-inline:auto}
+.film-loop{position:relative;max-width:80rem;overflow:hidden}
+.film-loop video{aspect-ratio:16/9;background:#0c0b11;object-fit:cover}
+.loop-toggle{position:absolute;right:1rem;bottom:1rem;border:1px solid #9c939d;border-radius:2px;background:#000d;color:var(--ink);padding:.65rem .85rem;font:700 .78rem var(--mono);cursor:pointer}
+.copy{max-width:48rem;width:calc(100% - 2 * var(--gutter));margin-inline:auto}
+.copy p+p{margin-top:1.2em}
+.intro{text-align:center;padding-block:clamp(2rem,5vw,4rem)}
+.eye-still{max-width:82rem}
+.synopsis{padding-block:var(--space)}
+.synopsis h2{font-size:1rem;line-height:1.3;margin-bottom:.5rem;text-transform:uppercase}
+.profile-still{width:100%;max-width:112rem}
+.question{margin-inline:auto;padding:var(--space) var(--gutter);text-align:center;color:var(--tone);font-size:clamp(1.64rem,3.1vw,3.5rem);line-height:1.2}
+.film-details{max-width:74rem;display:grid;grid-template-columns:minmax(0, .58fr) minmax(0,1fr);column-gap:clamp(1.55rem,5vw,5rem);align-items:center}
+.film-details img{max-width:26rem}
+.film-details dl{display:grid;gap:clamp(.95rem,2.65vw,2.2rem);line-height:1.32}
+.film-details dl div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:.75rem}
+dt{text-align:right;font-weight:700;text-transform:uppercase}
+.center-section{text-align:center;padding-block:var(--space)}
+.center-section h2{margin:0 var(--gutter) clamp(1rem,3.5vw,2.4rem);font-size:clamp(2rem,6.4vw,6.2rem);font-weight:normal;line-height:1.04;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.team{padding-bottom:calc(var(--space)*.58)}
+.team-members{width:calc(100% - 2 * var(--gutter));max-width:73rem;margin:clamp(2rem,5vw,4rem) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem 1.5rem}
+.team-members li{border-top:1px solid #372d34;padding-top:1.1rem}
+.team-members h3{font-size:clamp(.88rem,1.55vw,1.3rem);line-height:1.3;text-transform:uppercase;font-weight:normal}
+.team-members p{color:var(--gold);font-size:.86em;margin-top:.55rem;line-height:1.3}
+.support{padding-bottom:calc(var(--space)*.6)}
+.external-link{display:inline-flex;gap:.65em;align-items:center;justify-content:center;padding:.64em 1.15em;margin:1.2rem 0 1.5rem;border:1px solid currentColor;text-decoration:none}
+.follow{padding-bottom:calc(var(--space)*.6)}
+.instagram{display:block;width:min(35rem,calc(100% - 2 * var(--gutter)));margin-inline:auto;text-decoration:none}
+.insta-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#16161c;border:3px solid #16161c}
+.insta-preview>*{aspect-ratio:1;object-fit:cover;width:100%;height:100%}
+.insta-preview img:nth-child(2){object-position:68% center}
+.insta-preview div{display:grid;place-content:center;gap:.5rem;padding:.3rem;color:white;background:#050505;line-height:1.12;font-size:clamp(.68rem,2vw,1.35rem)}
+.insta-preview div span{font:clamp(.43rem,1.2vw,.7rem) var(--mono)}
+.insta-handle{display:block;margin-top:.85rem}
+.sponsors{padding-bottom:calc(var(--space)*.6)}
+.sponsor-name{font-size:clamp(1.48rem,3vw,2.45rem);font-weight:700;color:#d1ced0;margin:clamp(1rem,3.4vw,2.2rem) var(--gutter)}
+.sponsors p:last-child{margin-inline:var(--gutter)}
+.contact{padding-bottom:0}
+.contact h2{margin-bottom:.6em}
+.contact-image{max-width:72rem;margin-top:clamp(1.4rem,4vw,3.5rem)}
+footer{text-align:center;color:#d2ced1;padding:clamp(3rem,9vw,7rem) var(--gutter) 2.2rem;font-size:.87rem}
+footer span{margin:0 .24em}
+@media(max-width:680px){
+  .opening{min-height:68svh}
+  .film-details{grid-template-columns:minmax(0,1fr);row-gap:2rem}
+  .film-details img{width:min(75%,21rem);margin-inline:auto}
+  .film-details dl{max-width:28rem;margin-inline:auto}
+  .film-details dl div{grid-template-columns:5.35em minmax(0,1fr);gap:.7rem}
+  .team-members{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.6rem}
+  .desktop-break{display:none}
 }
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #000;
-  color: #fff;
-  font-family: "Times New Roman", Times, serif;
-  font-size: clamp(18px, 1.8vw, 28px);
-  line-height: 1.5;
-}
-
-main {
-  max-width: 1800px;
-  margin: auto;
-}
-
-section {
-  padding: 70px 5%;
-}
-
-h1, h2, h3, p {
-  margin-top: 0;
-}
-
-h1, h2, h3 {
-  line-height: 1.15;
-}
-
-h2, h3 {
-  text-transform: uppercase;
-}
-
-h2 {
-  margin-bottom: 28px;
-  font-size: clamp(36px, 6.5vw, 110px);
-  font-weight: normal;
-}
-
-p {
-  margin-bottom: 32px;
-}
-
-/* The centered, text-only header from HEADER TEXT.jpg. */
-.opening {
-  min-height: 100svh;
-  display: grid;
-  align-items: center;
-  text-align: center;
-}
-
-h1 {
-  margin-bottom: 95px;
-  font-size: clamp(48px, 8vw, 140px);
-  font-weight: normal;
-}
-
-.film-title p {
-  font-family: "Courier New", Courier, monospace;
-  font-size: clamp(20px, 2.3vw, 36px);
-  line-height: 1.6;
-}
-
-.film-title .credit-label {
-  margin-bottom: 55px;
-  font-weight: bold;
-  font-size: clamp(23px, 2.8vw, 44px);
-}
-
-/* Introduction and synopsis share one section in the draft. */
-.synopsis {
-  padding: 90px 10%;
-}
-
-.introduction {
-  color: var(--purple);
-  margin-bottom: 50px;
-}
-
-.synopsis h2 {
-  margin: 0;
-  font-size: inherit;
-  font-weight: bold;
-}
-
-.synopsis p {
-  margin-bottom: 45px;
-}
-
-/* Portrait-shaped trailer space beside the film information. */
-.film-details {
-  display: grid;
-  grid-template-columns: 35% 1fr;
-  align-items: center;
-  gap: 35px;
-  padding-inline: 3%;
-}
-
-.placeholder {
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: var(--placeholder);
-  color: #fff;
-  text-align: center;
-  font-size: 16px;
-}
-
-.trailer {
-  aspect-ratio: 4 / 5;
-}
-
-/* Images/videos can replace the placeholders without changing layout. */
-.film-details > img, .film-details > video {
-  width: 100%;
-  display: block;
-}
-
-dl {
-  margin: 0;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 45px 20px;
-}
-
-dl > div {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-}
-
-dt {
-  text-align: right;
-  text-transform: uppercase;
-}
-
-dd {
-  margin: 0;
-  color: var(--blue);
-  font-weight: bold;
-}
-
-dl > div:nth-child(even) dd {
-  color: var(--purple);
-}
-
-dl > div:nth-child(2) dd {
-  font-weight: normal;
-}
-
-.team, .support, .follow, .sponsors {
-  text-align: center;
-}
-
-.team > p {
-  max-width: 1400px;
-  margin-inline: auto;
-  font-weight: bold;
-  font-size: .85em;
-}
-
-.team-members {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 45px;
-  margin-top: 25px;
-}
-
-.portrait, .team-members img {
-  width: 85%;
-  margin-inline: auto;
-  aspect-ratio: 5 / 6;
-  object-fit: cover;
-  display: block;
-}
-
-.portrait {
-  display: grid;
-}
-
-.team-members h3 {
-  margin: 40px 0 15px;
-  font-size: clamp(20px, 2.2vw, 36px);
-  line-height: 1.5;
-  font-weight: normal;
-}
-
-.team-members p {
-  color: var(--pink);
-  font-size: .85em;
-  font-weight: bold;
-}
-
-.embed {
-  background: transparent;
-  color: #bdbdbd;
-  min-height: 120px;
-  max-width: 650px;
-  margin: 30px auto;
-}
-
-.support p {
-  margin-bottom: 45px;
-}
-
-.thank-you {
-  color: var(--pink);
-}
-
-.follow, .sponsors {
-  min-height: 65svh;
-}
-
-.sponsor-placeholder {
-  width: 260px;
-  max-width: 100%;
-  margin-top: 50px;
-  color: var(--blue);
-  text-align: center;
-}
-
-/* Future sponsor logo links remain plain HTML. */
-.sponsors img {
-  max-width: 260px;
-  height: auto;
-}
-
-a {
-  color: var(--purple);
-}
-
-a:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 5px;
-}
-
-@media (max-width: 750px) {
-  section, .synopsis {
-    padding: 55px 6%;
-  }
-
-  h1 {
-    margin-bottom: 65px;
-  }
-
-  .film-title .credit-label {
-    margin-bottom: 35px;
-  }
-
-  .film-details {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .trailer {
-    width: 100%;
-    max-width: 420px;
-    margin-inline: auto;
-  }
-
-  dl {
-    gap: 28px 12px;
-  }
-
-  .team-members {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 20px;
-  }
-
-  .portrait, .team-members img {
-    width: 100%;
-  }
-
-  .team-members h3 {
-    margin-top: 22px;
-    font-size: 20px;
-    overflow-wrap: anywhere;
-  }
-}
-
-@media (max-width: 400px) {
-  dl {
-    grid-template-columns: 1fr;
-  }
-
-  dl > div {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-
-  dt {
-    text-align: left;
-  }
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}

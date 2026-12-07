@@ -10,7 +10,20 @@
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <header class="opening">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <nav class="site-nav" aria-label="Page sections">
+    <a class="nav-brand" href="#top">now you see me.</a>
+    <ul>
+      <li><a href="#synopsis">Synopsis</a></li>
+      <li><a href="#film-details">Film details</a></li>
+      <li><a href="#crew">Crew</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="#follow">Follow</a></li>
+      <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <header class="opening" id="top">
     <h1>now you see me.</h1>
     <div class="credits">
       <p>a documentary by</p>
@@ -22,12 +35,11 @@
       </ul>
     </div>
   </header>
-  <main>
+  <main id="content">
     <figure class="film-loop frame" aria-label="Opening film loop">
-      <video id="film-loop" width="960" height="540" muted loop playsinline preload="none" poster="./assets/opening-poster.webp" aria-label="Silent footage from Now You See Me">
-        <source src="./assets/opening-loop.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="loop-toggle" aria-controls="film-loop" hidden>Play loop</button>
+      <img id="film-loop" width="960" height="540" src="./assets/opening-poster.webp"
+        data-animation="./assets/opening-loop.gif" alt="A performer lit against a dark background">
+      <button type="button" class="loop-toggle" aria-controls="film-loop" hidden>Play GIF</button>
     </figure>
 
     <section class="intro copy" aria-label="About the film">
@@ -38,7 +50,7 @@
       <img src="./assets/still-eye.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A close-up of an eye in blue light">
     </figure>
 
-    <section class="synopsis copy" aria-labelledby="synopsis-title">
+    <section id="synopsis" class="synopsis copy" aria-labelledby="synopsis-title">
       <h2 id="synopsis-title">Synopsis:</h2>
       <p>We follow the life of a young Finnish actor, David, who is working on reintegrating into the art community that is against what he has done.</p>
       <p>A cheerful, good-natured man from Norway named Adrian comes to study acting. The people in his class and David himself tell him what he has been convicted of. But Adrian chooses to be friends with David anyway and has become an integral part of David’s recovery.</p>
@@ -51,7 +63,7 @@
 
     <p class="question">Can he escape his past or will it<br class="desktop-break"> always come back to haunt him?</p>
 
-    <section class="film-details frame" aria-label="Film details">
+    <section id="film-details" class="film-details frame" aria-label="Film details">
       <img src="./assets/film-details.webp" width="899" height="1262" loading="lazy" decoding="async" alt="A figure in profile against amber stage lights">
       <dl>
         <div><dt>Genre:</dt><dd>Arthouse documentary</dd></div>
@@ -61,7 +73,7 @@
       </dl>
     </section>
 
-    <section class="center-section team" aria-labelledby="team-title">
+    <section id="crew" class="center-section team" aria-labelledby="team-title">
       <h2 id="team-title">Who are we?</h2>
       <p class="copy">We are a group of four film students from Kristiania College in Oslo diving into an ambitious hybrid-documentary project filmed in Finland. This film is our final project and an essential part of our degree progression.</p>
       <ul class="team-members">
@@ -72,18 +84,21 @@
       </ul>
     </section>
 
-    <section class="center-section support" aria-labelledby="support-title">
+    <section id="support" class="center-section support" aria-labelledby="support-title">
       <h2 id="support-title">Support our project!</h2>
       <div class="copy">
         <p>As a low-budget student production, we need your support to make this happen. Please share our website with everyone you know: friends, family, colleagues and acquaintances!</p>
-        <a class="external-link" href="https://www.spleis.no/514030" target="_blank" rel="noopener noreferrer">Donate on Spleis <span aria-hidden="true">↗</span></a>
+        <div class="fundraiser">
+          <iframe src="https://www.spleis.no/project/514030/embed" title="Support our documentary film production on Spleis" width="350" height="510" loading="lazy"></iframe>
+          <a class="external-link" href="https://www.spleis.no/514030" target="_blank" rel="noopener noreferrer">Open on Spleis <span aria-hidden="true">↗</span></a>
+        </div>
         <p>Every contribution makes a huge difference, however large or small. All funds will go directly to essential production costs.</p>
         <p>We are incredibly grateful for your support and hope you will join us on this journey.</p>
         <p>Thank you for believing in our film &lt;3</p>
       </div>
     </section>
 
-    <section class="center-section follow" aria-labelledby="follow-title">
+    <section id="follow" class="center-section follow" aria-labelledby="follow-title">
       <h2 id="follow-title">Follow our progress</h2>
       <a class="instagram" href="https://www.instagram.com/nowyouseeme.doc/" target="_blank" rel="noopener noreferrer" aria-label="Visit Now You See Me on Instagram, opens in a new tab">
         <div class="insta-preview" aria-hidden="true">
@@ -95,13 +110,13 @@
       </a>
     </section>
 
-    <section class="center-section sponsors" aria-labelledby="sponsors-title">
+    <section id="sponsors" class="center-section sponsors" aria-labelledby="sponsors-title">
       <h2 id="sponsors-title">Our sponsors</h2>
       <p class="sponsor-name">Grønvold Maskinservice AS</p>
       <p><a href="mailto:nowyouseeme@outlook.no?subject=Sponsoring%20Now%20You%20See%20Me">Do you also want to be our sponsor?</a></p>
     </section>
 
-    <section class="center-section contact" aria-labelledby="contact-title">
+    <section id="contact" class="center-section contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact us</h2>
       <p><a href="mailto:nowyouseeme@outlook.no">nowyouseeme@outlook.no</a></p>
       <figure class="frame contact-image">

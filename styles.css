@@ -27,7 +27,7 @@ h1{font-size:clamp(2.55rem,8vw,8.5rem);line-height:1.05;font-weight:700;letter-s
 .film-details img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center 48%}
 .film-details dl{display:grid;gap:clamp(.95rem,2.65vw,2.2rem);line-height:1.32;width:min(38rem,calc(100% - 2 * var(--gutter)));margin-inline:auto}
 .film-details dl div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:.75rem}
-dt{text-align:right;font-weight:700;text-transform:uppercase}
+.film-details dt{color:var(--gold);text-align:right;font-weight:700;text-transform:uppercase}
 .center-section{text-align:center;padding-block:var(--space)}
 .center-section h2{margin:0 var(--gutter) clamp(1rem,3.5vw,2.4rem);font-size:clamp(2rem,6.4vw,6.2rem);font-weight:normal;line-height:1.04;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
 .team{padding-bottom:calc(var(--space)*.58)}
@@ -125,7 +125,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height, 4rem) + .7
   .center-section h2{font-size:clamp(1.9rem,8.6vw,3.65rem)}
   .film-details dl{gap:0}
   .film-details dl div{grid-template-columns:minmax(0,1fr);gap:.3rem;padding: .72rem 0;border-bottom:1px solid #2f282f}
-  .film-details dt{text-align:left;color:var(--gold);font:700 .78rem var(--mono);letter-spacing:.045em}
+  .film-details dt{text-align:left;font:700 .78rem var(--mono);letter-spacing:.045em}
   .film-details dd{line-height:1.45}
   .loop-toggle{bottom:max(.55rem,env(safe-area-inset-bottom,0px));right:max(.65rem,env(safe-area-inset-right,0px));min-height:44px}
   .external-link{min-height:44px}

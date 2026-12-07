@@ -131,3 +131,11 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height, 4rem) + .7
   .external-link{min-height:44px}
   footer{padding-bottom:max(2.2rem,env(safe-area-inset-bottom,0px))}
 }
+
+/* Theme the cross-origin widget without covering its controls. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .fundraiser iframe {
+    filter: invert(.90) hue-rotate(180deg);
+    border-radius: .5rem;
+  }
+}
